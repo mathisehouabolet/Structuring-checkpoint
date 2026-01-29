@@ -1,0 +1,79 @@
+Algorithme Programme_Complet
+Variables
+    // Problème 1
+    T1, T2 : tableaux d'entiers
+    i, j : entiers
+    somme : entier
+    trouve : booléen
+
+    // Problème 2
+    v1, v2 : tableaux d'entiers
+    n, k : entiers
+    ps : entier
+
+Début
+    ///////////////////////////
+    // PROBLÈME 1
+    ///////////////////////////
+
+    somme ← 0
+
+    // Parcours du premier tableau
+    Pour i de 0 à longueur(T1)-1 faire
+        trouve ← Faux
+        Pour j de 0 à longueur(T2)-1 faire
+            Si T1[i] = T2[j] alors
+                trouve ← Vrai
+            FinSi
+        FinPour
+        Si trouve = Faux alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    // Parcours du second tableau
+    for i de 0 à longueur(T2)-1 faire
+        trouve ← Faux
+        Pour j de 0 à longueur(T1)-1 faire
+            Si T2[i] = T1[j] alors
+                trouve ← Vrai
+            FinSi
+        FinSi
+        Si trouve = Faux alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    Afficher "Somme des éléments distincts = ", somme
+
+
+    ///////////////////////////
+    // PROBLÈME 2
+    ///////////////////////////
+
+    Lire n          // dimension des vecteurs
+    Lire k          // nombre de paires de vecteurs
+
+    Pour i de 1 à k faire
+        Lire v1
+        Lire v2
+
+        // Appel de la procédure
+        Appeler dot_product_proc(v1, v2, n, ps)
+
+        Si ps = 0 alors
+            Afficher "Vecteurs orthogonaux (procédure)"
+        Sinon
+            Afficher "Vecteurs non orthogonaux (procédure)"
+        FinSi
+
+        // Appel de la fonction
+        ps ← dot_product_func(v1, v2, n)
+
+        Si ps = 0 alors
+            Afficher "Vecteurs orthogonaux (fonction)"
+        Sinon
+            Afficher "Vecteurs non orthogonaux (fonction)"
+        FinSi
+    FinPour
+Fin
